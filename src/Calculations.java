@@ -1,6 +1,15 @@
+import java.util.ArrayList;
+
 public class Calculations {
+    private ArrayList<Integer> grades;
 
-    public void getAverage();
+    // public grades() {
+    // New arraylist for grades
+    //}
 
-    public void showReport();
+    //addGrade method
+
+    //public double get.Average()
+
+    //public void showGrades()
 }
