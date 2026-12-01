@@ -49,3 +49,17 @@ public class GradeBook {
                 String name = input.nextLine();
 
                 
+
+
+
+
+import java.util.ArrayList;
+public class student{
+    public static void student(String[] arg) {
+    ArrayList<String> names = new ArrayList<>(5);
+
+    names.add("Raphael");
+    names.add("Jannet");
+    names.add("James");
+    names.add("Tim");
+    names.add("Washao")
