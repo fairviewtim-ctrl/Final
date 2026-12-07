@@ -5,7 +5,7 @@ public class Calculations {
 
     public Calculations() {
         grades = new ArrayList<>();
-
+    }
         public void addGrade(int grade) {
             grades.add(grade);
         }
@@ -27,4 +27,4 @@ public class Calculations {
             }
         }
     }
-}
+

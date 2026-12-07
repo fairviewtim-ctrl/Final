@@ -1,7 +1,7 @@
 import java.util.Scanner;
 import java.util.ArrayList;
 
-public class Gradebook {
+public class GradeBook {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         ArrayList<Student> students = new ArrayList<>();
@@ -13,6 +13,7 @@ public class Gradebook {
             System.out.println("3: Exit");
             System.out.print("Choose an option: ");
             choice = input.nextInt();
+            input.nextLine();
 
             if (choice == 1) {
                 System.out.print("Enter student name: ");
@@ -29,23 +30,22 @@ public class Gradebook {
                     student.addGrade(grade);
                     grade = input.nextInt();
                 }
-            else if (choice == 2) {
-                    System.out.println("Enter your name: ");
-                    String name = input.nextLine();
+            } else if (choice == 2) {
+                System.out.println("Enter your name: ");
+                String name = input.nextLine();
 
-                    Student student = findStudent(students, name);
-                    if (student == null) {
-                        System.out.println("No grades found");
-                    } else {
-                        student.showReport();
-                    }
-                }Z
+                Student student = findStudent(students, name);
+                if (student == null) {
+                    System.out.println("No grades found");
+                } else {
+                    student.showReport();
+                }
             }
         }
-    }
-        input.close();
 
-        static Student findStudent(ArrayList<Student> students, String name) {
+        input.close();
+    }
+        static Student findStudent (ArrayList < Student > students, String name){
             for (Student student : students) {
                 if (student.getName().equalsIgnoreCase(name)) {
                     return student;

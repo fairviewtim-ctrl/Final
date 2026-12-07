@@ -1,4 +1,4 @@
-public class Changes {
+
     /*
     In Student.java, add
 
@@ -34,7 +34,7 @@ public class Changes {
 
 
 
-     */
+
 }
 
 
@@ -86,3 +86,4 @@ public class student{
     names.add("James");
     names.add("Tim");
     names.add("Washao")
+*/
