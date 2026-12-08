@@ -86,4 +86,67 @@ public class student{
     names.add("James");
     names.add("Tim");
     names.add("Washao")
-*/
+
+
+
+
+subjetcs
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class Gradebook {
+
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+        ArrayList<String> subjects = new ArrayList<>();
+
+        int choice;
+
+        do {
+            System.out.println("\n===== STUDENT GRADEBOOK =====");
+            System.out.println("1. Add Subject");
+            System.out.println("2. View Subjects");
+            System.out.println("3. Exit");
+            System.out.print("Choose an option: ");
+
+            choice = input.nextInt();
+            input.nextLine();
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter subject name: ");
+                    String subject = input.nextLine();
+
+                    subjects.add(subject);
+
+                    System.out.println(subject + " added successfully!");
+                    break;
+
+                case 2:
+                    System.out.println("\nYour Subjects:");
+
+                    if (subjects.isEmpty()) {
+                        System.out.println("No subjects added yet.");
+                    } else {
+                        for (int i = 0; i < subjects.size(); i++) {
+                            System.out.println((i + 1) + ". " + subjects.get(i));
+                        }
+                    }
+                    break;
+
+                case 3:
+                    System.out.println("Exiting Gradebook...");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice. Try again.");
+            }
+
+        } while (choice != 3);
+
+        input.close();
+    }
+}
