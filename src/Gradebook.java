@@ -16,7 +16,13 @@ public class Gradebook {
             input.nextLine();
 
             if (choice == 1) { //teacher mode
-                System.out.print("Enter student name: ");
+                System.out.println("What subject?");
+                System.out.println("1. Science");
+                System.out.println("2. Math");
+                System.out.println("3. English");
+                int subject = input.nextInt();
+                input.nextLine();
+                System.out.print("Subject: " + subject + " -- Enter student name: ");
                 String name = input.nextLine();
 
                 Student student = findStudent(students, name); //locates student object in arraylist
@@ -24,9 +30,15 @@ public class Gradebook {
                     student = new Student(name);
                     students.add(student); //if student object doesn't exist, creates a new one
                 }
-                System.out.println("Enter grades (or type '-1' if finished): ");
+                System.out.println("What kind of assignment?");
+                System.out.println("1. Test");
+                System.out.println("2. Quiz");
+                System.out.println("3. Homework");
+
+
                 int grade = input.nextInt();
-                while (grade != -1) {
+                while (grade != -1)
+                        input.nextLine();
                     student.addGrade(grade); //calls addGrade in calculations to add to arrayList
                     grade = input.nextInt();
                 }

@@ -1,6 +1,14 @@
 import java.util.Scanner;
 import java.util.ArrayList;
 
+/*
+Need to add:
+Different subjects
+Different teachers
+Different assignments
+GPA
+
+*/
 public class Student {
     private String name;
     private Calculations grades;

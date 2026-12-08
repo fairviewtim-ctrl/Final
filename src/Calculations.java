@@ -18,6 +18,7 @@ public class Calculations { //
             for (int grade : grades) { //adds each grade in arraylist
                 sum += grade;
             }
+
             return (double) sum / grades.size();
             }
 
