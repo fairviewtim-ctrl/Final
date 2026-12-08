@@ -150,3 +150,34 @@ public class Gradebook {
         input.close();
     }
 }
+
+
+
+*Conversion 
+public static double convertToGpaPoints(double numericGrade) {
+    if (numericGrade >= 93) {
+        return 4.0;      // A
+    } else if (numericGrade >= 90) {
+        return 3.7;      // A-
+    } else if (numericGrade >= 87) {
+        return 3.3;      // B+
+    } else if (numericGrade >= 83) {
+        return 3.0;      // B
+    } else if (numericGrade >= 80) {
+        return 2.7;      // B-
+    } else if (numericGrade >= 77) {
+        return 2.3;      // C+
+    } else if (numericGrade >= 73) {
+        return 2.0;      // C
+    } else if (numericGrade >= 70) {
+        return 1.7;      // C-
+    } else if (numericGrade >= 67) {
+        return 1.3;      // D+
+    } else if (numericGrade >= 60) {
+        return 1.0;      // D
+    } else {
+        return 0.0;      // F (anything below 60)
+    }
+}
+    
+
