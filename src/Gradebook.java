@@ -1,7 +1,7 @@
 import java.util.Scanner;
 import java.util.ArrayList;
 
-public class GradeBook {
+public class Gradebook {
     public static void main(String[] args) { //main method, where program runs
         Scanner input = new Scanner(System.in);
         ArrayList<Student> students = new ArrayList<>();
