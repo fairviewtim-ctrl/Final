@@ -3,9 +3,6 @@ import java.util.ArrayList;
 
 /*
 Need to add:
-Different subjects
-Different teachers
-Different assignments
 GPA
 
 */
