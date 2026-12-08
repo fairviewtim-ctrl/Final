@@ -2,12 +2,12 @@ import java.util.Scanner;
 import java.util.ArrayList;
 
 public class GradeBook {
-    public static void main(String[] args) {
+    public static void main(String[] args) { //main method, where program runs
         Scanner input = new Scanner(System.in);
         ArrayList<Student> students = new ArrayList<>();
 
         int choice = 0;
-        while (choice != 3) {
+        while (choice != 3) { //main menu
             System.out.println("1: Teacher");
             System.out.println("2: Student");
             System.out.println("3: Exit");
@@ -15,22 +15,22 @@ public class GradeBook {
             choice = input.nextInt();
             input.nextLine();
 
-            if (choice == 1) {
+            if (choice == 1) { //teacher mode
                 System.out.print("Enter student name: ");
                 String name = input.nextLine();
 
-                Student student = findStudent(students, name);
+                Student student = findStudent(students, name); //locates student object in arraylist
                 if (student == null) {
                     student = new Student(name);
-                    students.add(student);
+                    students.add(student); //if student object doesn't exist, creates a new one
                 }
                 System.out.println("Enter grades (or type '-1' if finished): ");
                 int grade = input.nextInt();
                 while (grade != -1) {
-                    student.addGrade(grade);
+                    student.addGrade(grade); //calls addGrade in calculations to add to arrayList
                     grade = input.nextInt();
                 }
-            } else if (choice == 2) {
+            } else if (choice == 2) { //calls findStudent to find student object in arraylist
                 System.out.println("Enter your name: ");
                 String name = input.nextLine();
 
@@ -45,7 +45,7 @@ public class GradeBook {
 
         input.close();
     }
-        static Student findStudent (ArrayList < Student > students, String name){
+        static Student findStudent (ArrayList < Student > students, String name){ //finds student object in ArrayList
             for (Student student : students) {
                 if (student.getName().equalsIgnoreCase(name)) {
                     return student;

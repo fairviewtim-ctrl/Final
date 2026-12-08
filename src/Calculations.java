@@ -1,27 +1,27 @@
 import java.util.ArrayList;
 
-public class Calculations {
-    private ArrayList<Integer> grades;
+public class Calculations { //
+    private ArrayList<Integer> grades; //private because only code inside this class can touch. Generates the ArrayList for the gradebook.
 
-    public Calculations() {
+    public Calculations() { //Constructor, creates students as objects
         grades = new ArrayList<>();
     }
         public void addGrade(int grade) {
-            grades.add(grade);
+            grades.add(grade); //adds grade to student object
         }
 
-        public double getAverage() {
+        public double getAverage() { //calculates average
             if (grades.size() ==0) {
                 return 0;
             }
             int sum = 0;
-            for (int grade : grades) {
+            for (int grade : grades) { //adds each grade in arraylist
                 sum += grade;
             }
             return (double) sum / grades.size();
             }
 
-            public void showGrades() {
+            public void showGrades() { //dictates how to print the grades
             for (int grade : grades) {
                 System.out.println(grade);
             }
