@@ -1,6 +1,12 @@
 import java.util.Scanner;
 import java.util.ArrayList;
 
+/*
+Tim
+Shemar
+Washao
+Raphael
+ */
 public class Gradebook {
     public static void main(String[] args) { //main method, where program runs
         Scanner input = new Scanner(System.in);
