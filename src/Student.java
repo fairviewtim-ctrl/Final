@@ -1,36 +1,80 @@
-import java.util.Scanner;
 import java.util.ArrayList;
 
-/*
-Need to add:
-GPA
 
-*/
 public class Student {
     private String name;
-    private Calculations grades;
+    private ArrayList<Subject> subjects;
+
 
     public Student (String name) { //Constructor, stores the name passed in
         this.name = name;
-        this.grades = new Calculations(); //Builds empty Calculations object for the new student
+        this.subjects = new ArrayList<>(); //Builds empty Calculations object for the new student
     }
 
     public String getName() {
         return name;
     }
+    private Subject findSubject(String subjectName) { // finds a subject object in the ArrayList
+        for (Subject subject : subjects) {
+            if (subject.getName().equalsIgnoreCase(subjectName)) {
+                return subject;
+            }
+        }
+        return null;
+        }
 
-    public void addGrade(int grade) { //Calls addGrade in Calculations class, adds grade to object's ArrayList
-        grades.addGrade(grade);
+    public void addGrade(String subjectName, int assignment, int grade) {
+        Subject subject = findSubject(subjectName);
+        if (subject == null) {
+            subject = new Subject(subjectName);
+            subjects.add(subject); // if the subject doesn't exist yet, creates a new one
+        }
+        subject.addGrade(assignment, grade); // calls addGrade in Subject to sort it into homework, midterms, or finals
+    }
+    public void showSubjectReport(String subjectName) {
+        Subject subject = findSubject(subjectName);
+        if (subject == null) {
+            System.out.println("No grades for " + subjectName + " yet.");
+            return;
+        }
+        subject.showReport();
     }
 
-    public double getAverage() { //calls getAverage from calculations, calculates average
-        return grades.getAverage();
+    public double getAverage() { // average of the subjects' weighted grades
+        double total = 0;
+        int count = 0;
+        for (Subject subject : subjects) {
+            if (subject.getCount() > 0) {
+                total += subject.getWeightedGrade();
+                count++;
+            }
+        }
+        if (count == 0) return 0;
+        return total / count;
     }
 
-    public void showReport() { //Shows report and designates how to format the average.
+    public double getGPA() { // average of the subjects' GPAs
+        double total = 0;
+        int count = 0;
+        for (Subject subject : subjects) {
+            if (subject.getCount() > 0) {
+                total += subject.getGPA();
+                count++;
+            }
+        }
+        if (count == 0) return 0;
+        return total / count;
+    }
+
+    public void showReport() { // Shows the overall report: every subject, then the overall average and GPA
         System.out.println("Report for " + name + ":");
-        grades.showGrades();
-        System.out.printf("Average: %.2f\n", getAverage());
+        for (Subject subject : subjects) {
+            if (subject.getCount() > 0) {
+                subject.showReport();
+            }
+        }
+        System.out.printf("Overall average: %.2f%n", getAverage());
+        System.out.printf("GPA: %.2f%n", getGPA());
     }
 }
 

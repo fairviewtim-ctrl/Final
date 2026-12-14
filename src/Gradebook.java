@@ -16,13 +16,27 @@ public class Gradebook {
             input.nextLine();
 
             if (choice == 1) { //teacher mode
-                System.out.println("What subject?");
-                System.out.println("1. Science");
-                System.out.println("2. Math");
-                System.out.println("3. English");
-                int subject = input.nextInt();
-                input.nextLine();
-                System.out.print("Subject: " + subject + " -- Enter student name: ");
+                    System.out.println("What subject?");
+                    System.out.println("1. Science");
+                    System.out.println("2. Math");
+                    System.out.println("3. English");
+                    System.out.print("Choose a subject: ");
+                    int subjectChoice = input.nextInt();
+                    input.nextLine();
+
+                String subjectName;
+                if (subjectChoice == 1) {
+                    subjectName = "Science";
+                } else if (subjectChoice == 2) {
+                    subjectName = "Math";
+                } else if (subjectChoice == 3) {
+                    subjectName = "English";
+                } else {
+                    System.out.println("Please select 1, 2, or 3.");
+                    continue;
+                }
+
+                System.out.print("Enter student name: ");
                 String name = input.nextLine();
 
                 Student student = findStudent(students, name); //locates student object in arraylist
@@ -31,30 +45,54 @@ public class Gradebook {
                     students.add(student); //if student object doesn't exist, creates a new one
                 }
                 System.out.println("What kind of assignment?");
-                System.out.println("1. Test");
-                System.out.println("2. Quiz");
-                System.out.println("3. Homework");
+                System.out.println("1. Homework");
+                System.out.println("2. Midterm");
+                System.out.println("3. Finala");
+                System.out.print("Choose an assignment type: ");
+                int assignment = input.nextInt();
+                input.nextLine();
 
 
+                System.out.println("Enter grades (-1 to stop):");
                 int grade = input.nextInt();
-                while (grade != -1)
-                        input.nextLine();
-                    student.addGrade(grade); //calls addGrade in calculations to add to arrayList
+                while (grade != -1){
+                    student.addGrade(subjectName, assignment, grade); //calls addGrade in calculations to add to arrayList
                     grade = input.nextInt();
-                }
-            } else if (choice == 2) { //calls findStudent to find student object in arraylist
-                System.out.println("Enter your name: ");
+                    input.nextLine();
+            }
+        } else if (choice == 2) { // student mode
+                System.out.print("Enter your name: ");
                 String name = input.nextLine();
 
                 Student student = findStudent(students, name);
                 if (student == null) {
                     System.out.println("No grades found");
                 } else {
-                    student.showReport();
+                    System.out.println("Which report?");
+                    System.out.println("1. Science");
+                    System.out.println("2. Math");
+                    System.out.println("3. English");
+                    System.out.println("4. Overall");
+                    System.out.print("Choose an option: ");
+                    int reportChoice = input.nextInt();
+                    input.nextLine();
+
+                    if (reportChoice == 1) {
+                        student.showSubjectReport("Science");
+                    } else if (reportChoice == 2) {
+                        student.showSubjectReport("Math");
+                    } else if (reportChoice == 3) {
+                        student.showSubjectReport("English");
+                    } else if (reportChoice == 4) {
+                        student.showReport();
+                    } else {
+                        System.out.println("Please select 1, 2, 3, or 4.");
+                    }
                 }
+            } else if (choice != 3) {
+                System.out.println("Please select 1, 2, or 3.");
             }
         }
-
         input.close();
     }
         static Student findStudent (ArrayList < Student > students, String name){ //finds student object in ArrayList
@@ -63,7 +101,7 @@ public class Gradebook {
                     return student;
                 }
             }
-            return null;
+            return null; //returns nothing if student is not in list
         }
     }
 

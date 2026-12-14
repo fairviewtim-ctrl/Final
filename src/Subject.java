@@ -11,7 +11,15 @@ public class Subject {
         finals = new Calculations();
     }
 
-    public void addGrade(int assignment, int grade) {
+    public String getName() {
+        return name;
+    }
+
+    public int getCount() { // total grades across all three categories
+        return homework.getCount() + midterms.getCount() + finals.getCount();
+    }
+
+    public void addGrade(int assignment, int grade) { // sorts the grade into homework, midterms, or finals
         if (assignment == 1) {
             homework.addGrade(grade);
         } else if (assignment == 2) {
@@ -20,12 +28,25 @@ public class Subject {
             finals.addGrade(grade);
         }
     }
-
-    public double getWeightedGrade() {
-        return (homework.getAverage() * 0.20)
-             + (midterms.getAverage() * 0.40)
-             + (finals.getAverage() * 0.40);
+    public double getWeightedGrade() { // homework 20%, midterms 40%, finals 40% — only counts categories that have grades
+        double total = 0;
+        double weight = 0;
+        if (homework.getCount() > 0) {
+            total += homework.getAverage() * 0.20;
+            weight += 0.20;
+        }
+        if (midterms.getCount() > 0) {
+            total += midterms.getAverage() * 0.40;
+            weight += 0.40;
+        }
+        if (finals.getCount() > 0) {
+            total += finals.getAverage() * 0.40;
+            weight += 0.40;
+        }
+        if (weight == 0) return 0;
+        return total / weight;
     }
+
 
     public double getGPA() {
         double average = getWeightedGrade();
