@@ -1,10 +1,13 @@
+
+///Subject object, holds three subjects and grades for each student, and works out weighted grade/GPA
 public class Subject {
     private String name;
     private Calculations homework;
     private Calculations midterms;
     private Calculations finals;
 
-    public Subject(String name) { //generates Calculations constructor for each subject
+    public Subject(String name) { //Runs when student creates this subject
+        //Stores name and three empty grade lists
         this.name = name;
         homework = new Calculations();
         midterms = new Calculations();
