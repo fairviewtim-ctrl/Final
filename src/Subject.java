@@ -4,7 +4,7 @@ public class Subject {
     private Calculations midterms;
     private Calculations finals;
 
-    public Subject(String name) {
+    public Subject(String name) { //generates Calculations constructor for each subject
         this.name = name;
         homework = new Calculations();
         midterms = new Calculations();
@@ -14,11 +14,13 @@ public class Subject {
     public String getName() {
         return name;
     }
-
+//finds total number of grades to calculate average
     public int getCount() { // total grades across all three categories
         return homework.getCount() + midterms.getCount() + finals.getCount();
     }
 
+
+    //Adds grade to the specific assignment
     public void addGrade(int assignment, int grade) { // sorts the grade into homework, midterms, or finals
         if (assignment == 1) {
             homework.addGrade(grade);
@@ -28,6 +30,9 @@ public class Subject {
             finals.addGrade(grade);
         }
     }
+
+
+    //calculates grade based on the weights of each assignment type
     public double getWeightedGrade() { // homework 20%, midterms 40%, finals 40% — only counts categories that have grades
         double total = 0;
         double weight = 0;
@@ -47,7 +52,7 @@ public class Subject {
         return total / weight;
     }
 
-
+//calculates GPA from weighted grade
     public double getGPA() {
         double average = getWeightedGrade();
 
@@ -64,6 +69,7 @@ public class Subject {
         }
     }
 
+    //dictates how to print reports for each subject
     public void showReport() {
         System.out.println(name + ":");
 
