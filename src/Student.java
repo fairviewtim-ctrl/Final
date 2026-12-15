@@ -8,7 +8,7 @@ public class Student {
 
     public Student (String name) { //Constructor, stores the name passed in
         this.name = name;
-        this.subjects = new ArrayList<>(); //Builds empty Calculations object for the new student
+        this.subjects = new ArrayList<>(); //Builds empty arraylist for the new student
     }
 
     public String getName() {
