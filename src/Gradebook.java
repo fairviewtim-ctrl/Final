@@ -7,21 +7,22 @@ Shemar
 Washao
 Raphael
  */
+
 public class Gradebook {
     public static void main(String[] args) { //main method, where program runs
         Scanner input = new Scanner(System.in);
         ArrayList<Student> students = new ArrayList<>();
-
+//Main menu
         int choice = 0;
-        while (choice != 3) { //main menu
+        while (choice != 3) { 
             System.out.println("\n1: Teacher");
             System.out.println("2: Student");
             System.out.println("3: Exit");
             System.out.print("Choose an option: ");
             choice = input.nextInt();
             input.nextLine();
-
-            if (choice == 1) { //teacher mode
+//Teacher mode
+            if (choice == 1) {
                     System.out.println("\nWhat subject?");
                     System.out.println("1. Science");
                     System.out.println("2. Math");
@@ -29,7 +30,7 @@ public class Gradebook {
                     System.out.print("Choose a subject: ");
                     int subjectChoice = input.nextInt();
                     input.nextLine();
-
+//Picks the subject, returns the subject name dependant on the number
                 String subjectName;
                 if (subjectChoice == 1) {
                     subjectName = "Science";
@@ -41,15 +42,16 @@ public class Gradebook {
                     System.out.println("Please select 1, 2, or 3.");
                     continue;
                 }
-
+//Finds student name. If they dont exist, creates and adds them
                 System.out.print("\nEnter student name: ");
                 String name = input.nextLine();
 
-                Student student = findStudent(students, name); //locates student object in arraylist
+                Student student = findStudent(students, name); 
                 if (student == null) {
                     student = new Student(name);
-                    students.add(student); //if student object doesn't exist, creates a new one
+                    students.add(student); 
                 }
+//picks assignment type
                 System.out.println("\nWhat kind of assignment?");
                 System.out.println("1. Homework");
                 System.out.println("2. Midterm");
@@ -58,7 +60,7 @@ public class Gradebook {
                 int assignment = input.nextInt();
                 input.nextLine();
 
-
+//enter grades
                 System.out.println("Enter grades (-1 to stop):");
                 int grade = input.nextInt();
                 while (grade != -1){
@@ -66,6 +68,7 @@ public class Gradebook {
                     grade = input.nextInt();
                     input.nextLine();
             }
+//Student mode, look up by name. If student doesn't exist, no grades  
         } else if (choice == 2) { // student mode
                 System.out.print("Enter your name: ");
                 String name = input.nextLine();
@@ -73,6 +76,7 @@ public class Gradebook {
                 Student student = findStudent(students, name);
                 if (student == null) {
                     System.out.println("No grades found");
+//pick a report to generate, or overall to report all subjects and full NPA
                 } else {
                     System.out.println("\nWhich report?");
                     System.out.println("1. Science");
@@ -100,7 +104,8 @@ public class Gradebook {
             }
         }
         input.close();
-    }
+    } 
+// Searches student list for a name, returns student if found, otherwise null
         static Student findStudent (ArrayList < Student > students, String name){ //finds student object in ArrayList
             for (Student student : students) {
                 if (student.getName().equalsIgnoreCase(name)) {
