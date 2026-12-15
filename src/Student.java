@@ -15,7 +15,7 @@ public class Student {
         return name;
     }
     private Subject findSubject(String subjectName) { // finds a subject object in the ArrayList
-        for (Subject subject : subjects) {
+        for (Subject subject : subjects) { //Seperates subjects array into individual items
             if (subject.getName().equalsIgnoreCase(subjectName)) {
                 return subject;
             }
