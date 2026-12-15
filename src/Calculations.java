@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 
+//Generates a Calculations object, one list of grades for each subject
 public class Calculations { //
     private ArrayList<Integer> grades; // Generates the ArrayList for the gradebook.
 
