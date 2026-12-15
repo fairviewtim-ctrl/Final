@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 
 public class Calculations { //
-    private ArrayList<Integer> grades; //private because only code inside this class can touch. Generates the ArrayList for the gradebook.
+    private ArrayList<Integer> grades; // Generates the ArrayList for the gradebook.
 
     public Calculations() { //Constructor, the empty ArrayList
         grades = new ArrayList<>();
