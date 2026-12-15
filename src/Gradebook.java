@@ -14,7 +14,7 @@ public class Gradebook {
 
         int choice = 0;
         while (choice != 3) { //main menu
-            System.out.println("1: Teacher");
+            System.out.println("\n1: Teacher");
             System.out.println("2: Student");
             System.out.println("3: Exit");
             System.out.print("Choose an option: ");
@@ -22,7 +22,7 @@ public class Gradebook {
             input.nextLine();
 
             if (choice == 1) { //teacher mode
-                    System.out.println("What subject?");
+                    System.out.println("\nWhat subject?");
                     System.out.println("1. Science");
                     System.out.println("2. Math");
                     System.out.println("3. English");
@@ -42,7 +42,7 @@ public class Gradebook {
                     continue;
                 }
 
-                System.out.print("Enter student name: ");
+                System.out.print("\nEnter student name: ");
                 String name = input.nextLine();
 
                 Student student = findStudent(students, name); //locates student object in arraylist
@@ -50,10 +50,10 @@ public class Gradebook {
                     student = new Student(name);
                     students.add(student); //if student object doesn't exist, creates a new one
                 }
-                System.out.println("What kind of assignment?");
+                System.out.println("\nWhat kind of assignment?");
                 System.out.println("1. Homework");
                 System.out.println("2. Midterm");
-                System.out.println("3. Finala");
+                System.out.println("3. Final");
                 System.out.print("Choose an assignment type: ");
                 int assignment = input.nextInt();
                 input.nextLine();
@@ -74,7 +74,7 @@ public class Gradebook {
                 if (student == null) {
                     System.out.println("No grades found");
                 } else {
-                    System.out.println("Which report?");
+                    System.out.println("\nWhich report?");
                     System.out.println("1. Science");
                     System.out.println("2. Math");
                     System.out.println("3. English");
