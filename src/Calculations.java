@@ -3,7 +3,7 @@ import java.util.ArrayList;
 public class Calculations { //
     private ArrayList<Integer> grades; // Generates the ArrayList for the gradebook.
 
-    public Calculations() { //Constructor, the empty ArrayList
+    public Calculations() { //Constructor, builds the ArrayList
         grades = new ArrayList<>();
     }
         public void addGrade(int grade) {
